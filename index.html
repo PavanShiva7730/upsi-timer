@@ -1,0 +1,163 @@
+<style>
+/* MAIN BOX */
+.upsi-box {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 30px 34px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    font-family: Inter, sans-serif;
+    margin: 24px 0;
+}
+
+/* LOGO */
+.upsi-logo {
+    height: 46px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* HEADER */
+.upsi-header {
+    font-size: 26px;
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 22px;
+}
+
+/* TIMER + CTA */
+.upsi-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* TIMER BOX */
+.upsi-timer-box {
+    background: #eef3ff;
+    border: 1px solid #d3dcff;
+    padding: 16px 24px;
+    border-radius: 14px;
+    text-align: center;
+    min-width: 280px;
+}
+.upsi-timer-title {
+    font-size: 14px;
+    color: #223c7a;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+.upsi-timer-count {
+    font-size: 24px;
+    font-weight: 800;
+    color: #102a82;
+}
+
+/* CTA */
+.upsi-cta {
+    background: #2563eb;
+    color: #ffffff;
+    padding: 16px 40px;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 40px;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px rgba(37,99,235,0.25);
+}
+.upsi-cta:hover {
+    background: #1d4ed8;
+}
+
+/* FEATURES ROW */
+.upsi-features {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+.upsi-feature-item {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111;
+}
+.upsi-feature-item span {
+    color: #00a651;
+    font-weight: 900;
+    margin-right: 4px;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .upsi-row-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .upsi-cta {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+
+<div class="upsi-box">
+
+    <!-- LOGO -->
+    <img class="upsi-logo" 
+         src="https://cdn.testbook.com/1764397630635-Supar_Pass_LIVE-3__4_-removebg-preview.png/1764397632.png">
+
+    <!-- HEADER BELOW LOGO -->
+    <div class="upsi-header">
+        Unlock Your UP Police SI Preparation @ ₹1
+    </div>
+
+    <!-- TIMER + CTA -->
+    <div class="upsi-row-top">
+
+        <!-- TIMER -->
+        <div class="upsi-timer-box">
+            <div class="upsi-timer-title">UP Police SI Exam Starts In</div>
+            <div id="upsiTimer" class="upsi-timer-count">Loading...</div>
+        </div>
+
+        <!-- CTA BUTTON -->
+        <a href="https://testbk.co/1gm6i" class="upsi-cta">Start Trial</a>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="upsi-features">
+        <div class="upsi-feature-item"><span>✔</span>Live Classes</div>
+        <div class="upsi-feature-item"><span>✔</span>Mock Tests</div>
+        <div class="upsi-feature-item"><span>✔</span>Study Notes</div>
+        <div class="upsi-feature-item"><span>✔</span>Previous Year Papers</div>
+    </div>
+
+</div>
+
+<script>
+// ULTRA PRECISE COUNTDOWN (WITH ms)
+function upsiCountdown() {
+    const examDate = new Date("March 14, 2026 00:00:00").getTime();
+    const now = new Date().getTime();
+    let diff = examDate - now;
+
+    if (diff <= 0) {
+        document.getElementById("upsiTimer").innerHTML = "Exam Started!";
+        return;
+    }
+
+    let d = Math.floor(diff / (1000*60*60*24));
+    let h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    let m = Math.floor((diff % (1000*60*60)) / (1000*60));
+    let s = Math.floor((diff % (1000*60)) / 1000);
+    let ms = diff % 1000;
+
+    document.getElementById("upsiTimer").innerHTML =
+        `${d}d ${h}h ${m}m ${s}s ${ms}ms`;
+}
+
+setInterval(upsiCountdown, 10);
+</script>
